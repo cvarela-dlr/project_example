@@ -4,6 +4,13 @@ import math
 
 import numpy as np
 
+import logging
+logging.basicConfig(
+ level=logging.INFO,
+ format="%(levelname)s: %(message)s",
+)
+logger = logging.getLogger(__name__)
+
 
 def ndvi_value(red, nir, quality):
     """Lab 2: extract the script's calculation for one observation."""
@@ -15,8 +22,24 @@ def ndvi_value(red, nir, quality):
     nir = float(nir)
     quality = int(quality)
 
-    if red + nir == 0:
-        value = float("nan")
+    #if red + nir == 0:
+    #    value = float("nan")
+    #    logger.info(f"Excluded because red + nir = 0, with red: {red} and nir: {nir}")
+    #elif red > 1:
+    #    value = float("nan")
+    #    logger.info(f"Excluded because red = {red} > 1")
+    #elif nir > 1:
+    #    value = float("nan")
+    #    logger.info(f"Excluded because nir = {nir} > 1")
+    #elif math.isnan(red):
+    #    value = float("nan")
+    #    logger.info(f"Excluded because red is {red}")
+    #elif math.isnan(nir):
+    #    value = float("nan")
+    #    logger.info(f"Excluded because nir is {nir}")    
+    if quality == 1:
+       value = float("nan")
+       logger.info(f"Excluded because quality = {quality}")    
     else:
         value = (nir - red) / (nir + red)
 
@@ -49,20 +72,19 @@ def summarize(values):
 
     valid_values = []
     for value in values:
-        if math.isfinite(value):
+        if math.isfinite(value) and not math.isnan(value):
             valid_values.append(value)
 
-    n = sum(value != 0 for value in valid_values)
+    n = sum(valid_values)
 
     if valid_values:
         mean = sum(valid_values) / len(valid_values)
     else:
         mean = None
-    
-    print("total:", len(values), "valid:", n, "mean:", mean)
 
+    print("total:", len(values), "valid:", n, "mean:", mean)
     return {
             "n_total": len(values),
-            "n_valid": sum(value != 0 for value in valid_values),
+            "n_valid": n,
             "mean_ndvi": sum(valid_values) / len(valid_values),
         }
