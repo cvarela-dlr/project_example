@@ -22,22 +22,22 @@ def ndvi_value(red, nir, quality):
     nir = float(nir)
     quality = int(quality)
 
-    #if red + nir == 0:
-    #    value = float("nan")
-    #    logger.info(f"Excluded because red + nir = 0, with red: {red} and nir: {nir}")
-    #elif red > 1:
-    #    value = float("nan")
-    #    logger.info(f"Excluded because red = {red} > 1")
-    #elif nir > 1:
-    #    value = float("nan")
-    #    logger.info(f"Excluded because nir = {nir} > 1")
-    #elif math.isnan(red):
-    #    value = float("nan")
-    #    logger.info(f"Excluded because red is {red}")
-    #elif math.isnan(nir):
-    #    value = float("nan")
-    #    logger.info(f"Excluded because nir is {nir}")    
-    if quality == 1:
+    if red + nir <= 1e-3:
+        value = float("nan")
+        logger.info(f"Excluded because red + nir = 0, with red: {red} and nir: {nir}")
+    elif red > 1:
+        value = float("nan")
+        logger.info(f"Excluded because red = {red} > 1")
+    elif nir > 1:
+        value = float("nan")
+        logger.info(f"Excluded because nir = {nir} > 1")
+    elif math.isnan(red):
+        value = float("nan")
+        logger.info(f"Excluded because red is {red}")
+    elif math.isnan(nir):
+        value = float("nan")
+        logger.info(f"Excluded because nir is {nir}")    
+    elif quality == 1:
        value = float("nan")
        logger.info(f"Excluded because quality = {quality}")    
     else:
@@ -75,7 +75,7 @@ def summarize(values):
         if math.isfinite(value) and not math.isnan(value):
             valid_values.append(value)
 
-    n = sum(valid_values)
+    n = len(valid_values)
 
     if valid_values:
         mean = sum(valid_values) / len(valid_values)
