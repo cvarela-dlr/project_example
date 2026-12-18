@@ -7,7 +7,6 @@ htmlcov/
 dist/
 reports/
 *.egg-info/
-api-docs/
 .uv-cache/
 analysis.log
 
