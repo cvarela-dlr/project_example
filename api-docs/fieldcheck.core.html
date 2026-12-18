@@ -26,7 +26,21 @@
     
 <tr><td class="decor functions-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
 <td class="singlecolumn"><dl><dt><a name="-ndvi"><strong>ndvi</strong></a>(red, nir, quality)</dt><dd><span class="code">Supplied&nbsp;wrapper:&nbsp;apply&nbsp;the&nbsp;scalar&nbsp;function&nbsp;to&nbsp;equally&nbsp;shaped&nbsp;1-D&nbsp;inputs.</span></dd></dl>
- <dl><dt><a name="-ndvi_value"><strong>ndvi_value</strong></a>(red, nir, quality)</dt><dd><span class="code">Lab&nbsp;2:&nbsp;extract&nbsp;the&nbsp;script's&nbsp;calculation&nbsp;for&nbsp;one&nbsp;observation.</span></dd></dl>
+ <dl><dt><a name="-ndvi_value"><strong>ndvi_value</strong></a>(red, nir, quality)</dt><dd><span class="code">Lab&nbsp;2:&nbsp;extract&nbsp;the&nbsp;script's&nbsp;calculation&nbsp;for&nbsp;one&nbsp;observation.<br>
+&nbsp;<br>
+Parameters<br>
+----------<br>
+red&nbsp;:&nbsp;float<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Red&nbsp;reflectance&nbsp;value,&nbsp;expected&nbsp;in&nbsp;[0,&nbsp;1].<br>
+nir&nbsp;:&nbsp;float<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Near-infrared&nbsp;reflectance&nbsp;value,&nbsp;expected&nbsp;in&nbsp;[0,&nbsp;1].<br>
+quality&nbsp;:&nbsp;int<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Quality&nbsp;flag,&nbsp;expected&nbsp;to&nbsp;be&nbsp;0&nbsp;(good)&nbsp;or&nbsp;1&nbsp;(bad).<br>
+&nbsp;<br>
+Examples<br>
+--------<br>
+&gt;&gt;&gt;&nbsp;<a href="#-ndvi_value">ndvi_value</a>(0.2,&nbsp;0.8,&nbsp;1)<br>
+nan</span></dd></dl>
  <dl><dt><a name="-summarize"><strong>summarize</strong></a>(values)</dt><dd><span class="code">Lab&nbsp;2:&nbsp;extract&nbsp;the&nbsp;script's&nbsp;filtering,&nbsp;counting,&nbsp;and&nbsp;mean&nbsp;calculation.</span></dd></dl>
 </td></tr></table><p>
 <table class="section">

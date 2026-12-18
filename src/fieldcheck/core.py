@@ -14,7 +14,7 @@ logger = logging.getLogger(__name__)
 
 def ndvi_value(red, nir, quality):
     """Lab 2: extract the script's calculation for one observation.
-    
+
     Parameters
     ----------
     red : float
