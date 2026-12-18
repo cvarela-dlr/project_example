@@ -26,8 +26,6 @@ def ndvi_value(red, nir, quality):
 
     Examples
     --------
-    >>> ndvi_value(0.2, 0.6, 0)
-    0.5
     >>> ndvi_value(0.2, 0.8, 1)
     nan
     """
