@@ -13,7 +13,24 @@ logger = logging.getLogger(__name__)
 
 
 def ndvi_value(red, nir, quality):
-    """Lab 2: extract the script's calculation for one observation."""
+    """Lab 2: extract the script's calculation for one observation.
+    
+    Parameters
+    ----------
+    red : float
+        Red reflectance value, expected in [0, 1].
+    nir : float
+        Near-infrared reflectance value, expected in [0, 1].
+    quality : int
+        Quality flag, expected to be 0 (good) or 1 (bad).
+
+    Examples
+    --------
+    >>> ndvi_value(0.2, 0.6, 0)
+    0.5
+    >>> ndvi_value(0.2, 0.8, 1)
+    nan
+    """
     # Move the calculation from archive/analysis.py here; return its value.
     # Preserve its existing numerical behavior for now, including its defects.
     # raise NotImplementedError("Extract the per-row calculation from analysis.py")
