@@ -12,5 +12,5 @@ jobs:
           version: "0.13.7"
           python-version: "3.12"
       - run: >
-        uv run --locked python
-        scripts/check_project.py
+          uv run --locked python
+          scripts/check_project.py
