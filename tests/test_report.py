@@ -1,6 +1,9 @@
 import json
-from fieldcheck.cli import main
+
 import pytest
+
+from fieldcheck.cli import main
+
 
 def test_json_report(tmp_path):
     input = "data/tiny.csv"

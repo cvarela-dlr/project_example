@@ -1,13 +1,13 @@
 """Small, readable research-calculation example for the workshop."""
 
+import logging
 import math
 
 import numpy as np
 
-import logging
 logging.basicConfig(
- level=logging.INFO,
- format="%(levelname)s: %(message)s",
+    level=logging.INFO,
+    format="%(levelname)s: %(message)s",
 )
 logger = logging.getLogger(__name__)
 
@@ -16,8 +16,7 @@ def ndvi_value(red, nir, quality):
     """Lab 2: extract the script's calculation for one observation."""
     # Move the calculation from archive/analysis.py here; return its value.
     # Preserve its existing numerical behavior for now, including its defects.
-    #raise NotImplementedError("Extract the per-row calculation from analysis.py")
-    
+    # raise NotImplementedError("Extract the per-row calculation from analysis.py")
     red = float(red)
     nir = float(nir)
     quality = int(quality)
@@ -36,14 +35,15 @@ def ndvi_value(red, nir, quality):
         logger.info(f"Excluded because red is {red}")
     elif math.isnan(nir):
         value = float("nan")
-        logger.info(f"Excluded because nir is {nir}")    
+        logger.info(f"Excluded because nir is {nir}")
     elif quality == 1:
-       value = float("nan")
-       logger.info(f"Excluded because quality = {quality}")    
+        value = float("nan")
+        logger.info(f"Excluded because quality = {quality}")
     else:
         value = (nir - red) / (nir + red)
 
     return value
+
 
 def ndvi(red, nir, quality):
     """Supplied wrapper: apply the scalar function to equally shaped 1-D inputs."""
@@ -68,7 +68,7 @@ def summarize(values):
     # Move the finite-value loop and summary calculations here.
     # Return n_total, n_valid, and mean_ndvi in a dictionary.
     # Use None for an empty mean so the supplied CLI can reject that analysis.
-    #raise NotImplementedError("Extract the summary from analysis.py")
+    # raise NotImplementedError("Extract the summary from analysis.py")
 
     valid_values = []
     for value in values:
@@ -84,7 +84,7 @@ def summarize(values):
 
     print("total:", len(values), "valid:", n, "mean:", mean)
     return {
-            "n_total": len(values),
-            "n_valid": n,
-            "mean_ndvi": sum(valid_values) / len(valid_values),
-        }
+        "n_total": len(values),
+        "n_valid": n,
+        "mean_ndvi": sum(valid_values) / len(valid_values),
+    }
